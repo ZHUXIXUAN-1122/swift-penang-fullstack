@@ -305,7 +305,7 @@ function initFeedbackForm() {
 
   concernForm.addEventListener('reset', () => setTimeout(() => { clearErrors(); updateCharCount(); }, 0));
 
-  concernForm.addEventListener('submit', e => {
+  concernForm.addEventListener('submit', async e => {
     e.preventDefault();
     const allValid = Object.keys(rules).map(validateField).every(Boolean);
     if (!allValid) {
@@ -313,31 +313,26 @@ function initFeedbackForm() {
       return;
     }
 
-    const data = new FormData(concernForm);
-    const now = new Date();
-    const stamp = `${formatDate(now)}, ${formatTime(now)}`;
-    const concern = {
-      ref: makeReference(now),
-      name: data.get('name').trim(),
-      email: data.get('email').trim(),
-      phone: data.get('phone').trim(),
-      role: data.get('role'),
-      area: data.get('area'),
-      category: data.get('category'),
-      location: data.get('location').trim(),
-      observed: data.get('observed'),
-      description: data.get('description').trim(),
-      status: 'Submitted',
-      submitted: stamp,
-      history: [{ date: stamp, status: 'Submitted', note: 'Concern received. A community officer will review it within 2 working days.' }]
-    };
+    const data = Object.fromEntries(new FormData(concernForm));
+    try {
+      const response = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (!result.success) return alert(result.error);
 
-    const saved = getSavedConcerns();
-    saved.unshift(concern);
-    const stored = writeStore(CONCERN_KEY, saved);
-
-    showSuccess(concern.ref, stored);
-    concernForm.reset();
+      // Only non-personal details are kept in this browser
+      const now = new Date();
+      const saved = getSavedConcerns();
+      saved.unshift({ ref: result.data.ref, category: data.category, submitted: `${formatDate(now)}, ${formatTime(now)}` });
+      const stored = writeStore(CONCERN_KEY, saved);
+      showSuccess(result.data.ref, stored);
+      concernForm.reset();
+    } catch (err) {
+      alert('Could not send your concern. Please try again.');
+    }
   });
 
   document.getElementById('copyRef').onclick = () => {
@@ -393,10 +388,25 @@ function trackReference(ref) {
     return;
   }
 
-  const concern = findConcern(wanted);
-  result.innerHTML = concern
-    ? trackCard(concern)
-    : `<div class="empty">No concern found with reference <strong>${escapeHtml(wanted)}</strong>. Check the number and try again.</div>`;
+  loadConcern(wanted).then(concern => {
+    result.innerHTML = concern
+      ? trackCard(concern)
+      : `<div class="empty">No concern found with reference <strong>${escapeHtml(wanted)}</strong>. Check the number and try again.</div>`;
+  }).catch(() => { error.textContent = 'Could not reach the server.'; });
+}
+
+async function loadConcern(ref) {
+  const response = await fetch(`/api/feedback/${encodeURIComponent(ref)}`);
+  if (response.status === 404) return SAMPLE_CONCERNS.find(c => c.ref === ref);
+  const result = await response.json();
+  if (!result.success) throw new Error(result.error);
+  const stamp = value => `${formatDate(new Date(value))}, ${formatTime(new Date(value))}`;
+  const c = result.data;
+  return {
+    ...c,
+    submitted: stamp(c.created_at),
+    history: c.history.map(h => ({ status: h.status, note: h.note, date: stamp(h.created_at) }))
+  };
 }
 
 function trackCard(c) {
@@ -430,7 +440,6 @@ function renderRecent() {
   panel.hidden = !saved.length;
   document.getElementById('recentList').innerHTML = saved.slice(0, 5).map(c => `<div class="recent-item">
     <div><code>${c.ref}</code><small>${escapeHtml(c.category)} · ${c.submitted}</small></div>
-    <span class="badge ${badgeClass(c.status)}">${c.status}</span>
     <button class="outline-button" type="button" data-track-ref="${c.ref}">Track</button>
   </div>`).join('');
 }
@@ -593,3 +602,14 @@ initTracking();
 initHelp();
 bindViewButtons();
 openPart2FromHash();
+
+// Add the "-" automatically while typing a date (YYYY-MM-DD)
+const dateInput = document.querySelector('input[name="observed"]');
+dateInput.maxLength = 10;
+dateInput.inputMode = 'numeric';
+dateInput.addEventListener('input', () => {
+  const digits = dateInput.value.replace(/\D/g, '').slice(0, 8);
+  dateInput.value = [digits.slice(0, 4), digits.slice(4, 6), digits.slice(6)]
+    .filter(Boolean)
+    .join('-');
+});
