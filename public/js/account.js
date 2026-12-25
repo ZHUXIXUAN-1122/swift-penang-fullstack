@@ -15,6 +15,21 @@ function show(user) {
   $('signedIn').hidden = !user;
   $('signedOut').hidden = !!user;
   $('who').textContent = user ? `Signed in as ${user.name} (${user.role})` : '';
+
+  // Export links are shown to admins; the server checks the role again
+  $('exportLinks')?.remove();
+  if (user && user.role === 'admin') {
+    const box = document.createElement('p');
+    box.id = 'exportLinks';
+    for (const type of ['feedback', 'registrations']) {
+      const link = document.createElement('a');
+      link.href = `/api/admin/export.csv?type=${type}`;
+      link.textContent = `Export ${type} (CSV)`;
+      link.style.display = 'block';
+      box.appendChild(link);
+    }
+    $('signedIn').appendChild(box);
+  }
 }
 
 function setMode(next) {
