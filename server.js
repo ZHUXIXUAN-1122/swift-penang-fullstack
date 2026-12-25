@@ -29,6 +29,7 @@ app.use(session({
 }));
 
 app.use('/api/auth', require('./routes/auth'));
+app.use('/api', require('./routes/briefings'));
 
 app.use((err, req, res, next) => {
   console.error(err);
