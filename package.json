@@ -1,0 +1,30 @@
+{
+  "name": "swift-penang-fullstack",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZHUXIXUAN-1122/swift-penang-fullstack.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ZHUXIXUAN-1122/swift-penang-fullstack/issues"
+  },
+  "homepage": "https://github.com/ZHUXIXUAN-1122/swift-penang-fullstack#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4"
+  }
+}
