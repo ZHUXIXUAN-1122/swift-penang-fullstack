@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account | Swift Penang</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/part2.css">
+</head>
+<body>
+<div class="page-head"><div class="wrap">
+  <div class="over">Swift Penang</div>
+  <h1>Your account</h1>
+  <p><a href="index.html" style="color:#fff">Back to the portal</a></p>
+</div></div>
+
+<main class="wrap content" style="max-width:520px">
+  <p id="message" role="status" style="font-weight:700;color:#c0392b"></p>
+
+  <div class="panel" id="signedIn" hidden style="padding:20px">
+    <p id="who"></p>
+    <button class="btn feedback-submit" type="button" id="logoutButton">Log out</button>
+  </div>
+
+  <div id="signedOut" hidden>
+    <div class="status-row">
+      <button class="filter-btn active" type="button" id="loginTab">Log in</button>
+      <button class="filter-btn" type="button" id="registerTab">Register</button>
+    </div>
+    <div class="panel" style="padding:20px">
+      <form class="form" id="accountForm">
+        <label id="nameField" hidden>Name <input name="name" maxlength="80" autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <label>Password <input name="password" type="password" required minlength="8" maxlength="72"></label>
+        <button class="btn feedback-submit" type="submit" id="submitButton">Log in</button>
+      </form>
+    </div>
+  </div>
+</main>
+<script src="js/account.js"></script>
+</body>
+</html>
