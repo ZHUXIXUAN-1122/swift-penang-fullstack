@@ -28,19 +28,24 @@ function button(text, onClick) {
 async function load() {
   const rows = await api('/api/admin/updates');
   loginForm.hidden = true;
-  updateForm.hidden = false;
+  $('workspace').hidden = false;
   $('list').replaceChildren(...rows.map((row) => {
     const item = document.createElement('div');
-    item.className = 'panel';
-    item.style.cssText = 'padding:16px;margin-top:12px';
+    item.className = 'box';
     // textContent never runs HTML, which protects against XSS
-    const text = document.createElement('p');
-    text.textContent = `${row.published_date} | ${row.location} | ${row.title}: ${row.summary}`;
-    item.append(text,
+    const add = (tag, value) => {
+      const el = document.createElement(tag);
+      el.textContent = value;
+      item.append(el);
+    };
+    add('small', `${row.published_date} · ${row.location} · ${row.category}`);
+    add('h3', row.title);
+    add('p', row.summary);
+    item.append(
       button('Edit', () => {
+        openForm('Edit update');
         editing = row.id;
         for (const input of updateForm.elements) if (input.name) input.value = row[input.name];
-        updateForm.scrollIntoView();
       }),
       button('Delete', () => {
         if (!confirm(`Delete "${row.title}"?`)) return;
@@ -48,6 +53,7 @@ async function load() {
       }));
     return item;
   }));
+  filter();
 }
 
 loginForm.onsubmit = (e) => {
@@ -55,17 +61,44 @@ loginForm.onsubmit = (e) => {
   run(async () => { await api('/api/auth/login', 'POST', Object.fromEntries(new FormData(loginForm))); await load(); });
 };
 
-updateForm.onsubmit = (e) => {
+function openForm(title) {
+  updateForm.reset();
+  editing = null;
+  $('formTitle').textContent = title;
+  $('formError').textContent = '';
+  $('panel').hidden = false;
+  $('workspace').classList.add('open');
+}
+
+function closeForm() {
+  $('panel').hidden = true;
+  $('workspace').classList.remove('open');
+  editing = null;
+}
+
+function filter() {
+  const term = $('search').value.trim().toLowerCase();
+  for (const item of $('list').children) {
+    item.hidden = ![...item.querySelectorAll('small, h3, p')].map((el) => el.textContent).join(' ').toLowerCase().includes(term);
+  }
+}
+
+$('search').oninput = filter;
+$('addButton').onclick = () => openForm('Add update');
+$('cancelButton').onclick = () => closeForm();
+
+updateForm.onsubmit = async (e) => {
   e.preventDefault();
-  run(async () => {
+  $('formError').textContent = '';
+  try {
     const url = '/api/admin/updates' + (editing ? `/${editing}` : '');
     await api(url, editing ? 'PUT' : 'POST', Object.fromEntries(new FormData(updateForm)));
-    updateForm.reset();
+    closeForm();
     await load();
-  });
+  } catch (error) {
+    $('formError').textContent = error.message;
+  }
 };
-
-updateForm.onreset = () => { editing = null; };
 
 load().catch(() => {}); // stays on the login form if not logged in
 
