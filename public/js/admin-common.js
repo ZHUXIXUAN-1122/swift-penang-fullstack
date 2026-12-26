@@ -10,8 +10,16 @@
   };
   const exports = { 'admin-feedback.html': 'feedback', 'admin-briefings.html': 'registrations' };
   const type = exports[location.pathname.split('/').pop()];
-  if (type) link('Export CSV', `/api/admin/export.csv?type=${type}`);
-  link('Log out', '#').onclick = async (e) => {
+  if (type) {
+    const button = document.createElement('a');
+    button.textContent = 'Export CSV';
+    button.href = `/api/admin/export.csv?type=${type}`;
+    button.className = 'export';
+    document.getElementById('list').before(button);
+  }
+  const logout = link('Log out', '#');
+  logout.className = 'logout';
+  logout.onclick = async (e) => {
     e.preventDefault();
     const token = await (await fetch('/api/csrf-token')).json();
     await fetch('/api/auth/logout', { method: 'POST', headers: { 'X-CSRF-Token': token.data.csrfToken } });
