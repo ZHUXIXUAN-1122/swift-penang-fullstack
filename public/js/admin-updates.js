@@ -68,3 +68,14 @@ updateForm.onsubmit = (e) => {
 updateForm.onreset = () => { editing = null; };
 
 load().catch(() => {}); // stays on the login form if not logged in
+
+// Add the "-" automatically while typing a date (YYYY-MM-DD)
+const dateInput = updateForm.elements.published_date;
+dateInput.maxLength = 10;
+dateInput.inputMode = 'numeric';
+dateInput.addEventListener('input', () => {
+  const digits = dateInput.value.replace(/\D/g, '').slice(0, 8);
+  dateInput.value = [digits.slice(0, 4), digits.slice(4, 6), digits.slice(6)]
+    .filter(Boolean)
+    .join('-');
+});
