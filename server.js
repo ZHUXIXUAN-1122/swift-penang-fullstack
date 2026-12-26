@@ -4,6 +4,7 @@ const express = require('express');
 const session = require('express-session');
 const PgStore = require('connect-pg-simple')(session);
 const pool = require('./db/pool');
+const { getCsrfToken, csrfProtection } = require('./middleware/csrf');
 
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';
@@ -27,6 +28,10 @@ app.use(session({
     maxAge: 2 * 60 * 60 * 1000
   }
 }));
+
+// CSRF protection: must come after the session and before the routes
+app.get('/api/csrf-token', getCsrfToken);
+app.use('/api', csrfProtection);
 
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api', require('./routes/briefings'));
