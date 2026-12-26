@@ -18,22 +18,24 @@ function show(user) {
 
   // Export links are shown to admins; the server checks the role again
   $('exportLinks')?.remove();
+  document.body.classList.toggle('is-admin', user?.role === 'admin');
   if (user && user.role === 'admin') {
     const box = document.createElement('p');
     box.id = 'exportLinks';
-    for (const type of ['feedback', 'registrations']) {
+    const add = (parent, text, href) => {
       const link = document.createElement('a');
-      link.href = `/api/admin/export.csv?type=${type}`;
-      link.textContent = `Export ${type} (CSV)`;
-      link.style.display = 'block';
-      box.appendChild(link);
-    }
-        const manage = document.createElement('a');
-    manage.href = 'admin-updates.html';
-    manage.textContent = 'Manage construction updates';
-    manage.style.display = 'block';
-    box.appendChild(manage);
-    $('signedIn').appendChild(box);
+      link.textContent = text;
+      link.href = href;
+      parent.appendChild(link);
+      return link;
+    };
+    add(box, 'Open admin dashboard', 'admin-updates.html').className = 'main';
+    const row = document.createElement('div');
+    row.className = 'row';
+    add(row, 'Export feedback', '/api/admin/export.csv?type=feedback');
+    add(row, 'Export registrations', '/api/admin/export.csv?type=registrations');
+    box.appendChild(row);
+    $('logoutButton').before(box);
   }
 }
 

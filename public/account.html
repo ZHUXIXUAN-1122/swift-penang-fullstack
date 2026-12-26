@@ -6,12 +6,26 @@
 <title>Account | Swift Penang</title>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/part2.css">
+<link rel="stylesheet" href="css/admin.css">
+<style>
+body:not(.is-admin) > .topstrip,body:not(.is-admin) > header{display:none}
+.is-admin .visitor-links{display:none}
+.is-admin #signedIn{text-align:center}
+.is-admin #who{font-size:1.2rem;font-weight:700;color:#113b63;margin:0 0 18px}
+#exportLinks a{display:block;text-decoration:none;font-weight:700;border-radius:8px;padding:11px}
+#exportLinks .main{background:#113b63;color:#fff;margin-bottom:10px}
+#exportLinks .row{display:flex;gap:10px;margin-bottom:18px}
+#exportLinks .row a{flex:1;border:1px solid #113b63;color:#113b63}
+.is-admin #logoutButton{background:var(--amber);color:#113b63;border:0;width:100%;margin:0}
+</style>
 </head>
 <body>
+<div class="topstrip"><div class="wrap"><strong>MUTIARA LINE COMMUNITY INFORMATION</strong><a href="index.html" style="color:#fff">Back to the portal</a></div></div>
+<header><div class="wrap mast"><a class="brand" href="index.html"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5C15 7 13.7 6 12 6c-2 0-3.5 1.2-3.5 2.8 0 1.7 1.5 2.4 3.5 2.9s3.5 1.3 3.5 3.1c0 1.7-1.6 3.2-3.6 3.2-1.8 0-3.2-1-3.7-2.5"/></svg></span><span><strong>Swift Penang</strong><small>COMMUNITY PORTAL</small></span></a><nav class="nav-admin" aria-label="Pages"><a href="index.html">Home</a><a href="sessions.html">Briefing sessions</a><a href="account.html" aria-current="page">Account</a></nav></div></header>
 <div class="page-head"><div class="wrap">
   <div class="over">Swift Penang</div>
   <h1>Your account</h1>
-  <p><a href="index.html" style="color:#fff">Back to the portal</a> &nbsp; <a href="sessions.html" style="color:#fff">Briefing sessions</a></p>
+  <p class="visitor-links"><a href="index.html" style="color:#fff">Back to the portal</a> &nbsp; <a href="sessions.html" style="color:#fff">Briefing sessions</a></p>
 </div></div>
 
 <main class="wrap content" style="max-width:520px">
