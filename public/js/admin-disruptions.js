@@ -39,7 +39,7 @@ async function load() {
       el.textContent = value;
       item.append(el);
     };
-    add('small', `${row.status} · ${row.type} · ${row.start_date} to ${row.end_date}`);
+    add('small', `${row.status} · ${row.type} · ${row.area} · ${row.start_date} to ${row.end_date}`);
     add('h3', row.location);
     add('p', row.impact);
     add('p', `Alternative: ${row.alternate}`);

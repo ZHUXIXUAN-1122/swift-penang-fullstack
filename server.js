@@ -42,6 +42,7 @@ app.use('/api/admin/feedback', require('./routes/admin-feedback'));
 app.use('/api/admin/disruptions', require('./routes/admin-disruptions'));
 app.use('/api/admin/guides', require('./routes/admin-guides'));
 app.use('/api/admin/briefings', require('./routes/admin-briefings'));
+app.use('/api/admin/tasks', require('./routes/admin-tasks'));
 app.use('/api/stats', require('./routes/stats'));
 app.use('/api/admin', require('./routes/export'));
 
