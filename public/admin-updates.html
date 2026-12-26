@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin: Construction updates | Swift Penang</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/part2.css">
+</head>
+<body>
+<div class="page-head"><div class="wrap">
+  <div class="over">Swift Penang Admin</div>
+  <h1>Construction updates</h1>
+  <p><a href="index.html" style="color:#fff">Back to the portal</a></p>
+</div></div>
+<main class="wrap content" style="max-width:720px">
+  <p id="message" role="status" style="font-weight:700;color:#c0392b"></p>
+  <div class="panel" style="padding:20px">
+    <form class="form" id="loginForm">
+      <label>Admin email <input name="email" type="email" required></label>
+      <label>Password <input name="password" type="password" required></label>
+      <button class="btn feedback-submit">Log in</button>
+    </form>
+    <form class="form" id="updateForm" hidden>
+      <label>Date <input name="published_date" type="date" required></label>
+      <label>Location <input name="location" maxlength="500" required></label>
+      <label>Category <input name="category" maxlength="500" required></label>
+      <label>Title <input name="title" maxlength="500" required></label>
+      <label>Summary <textarea name="summary" maxlength="500" rows="3" required></textarea></label>
+      <button class="btn feedback-submit">Save</button>
+      <button class="filter-btn" type="reset">Clear</button>
+    </form>
+  </div>
+  <div id="list"></div>
+</main>
+<script src="js/admin-updates.js"></script>
+</body>
+</html>

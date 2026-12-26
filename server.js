@@ -37,6 +37,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api', require('./routes/briefings'));
 app.use('/api/feedback', require('./routes/feedback'));
 app.use('/api', require('./routes/public-data'));
+app.use('/api/admin/updates', require('./routes/admin-updates'));
 app.use('/api/admin', require('./routes/export'));
 
 app.use((err, req, res, next) => {
