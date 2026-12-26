@@ -40,6 +40,9 @@ app.use('/api', require('./routes/public-data'));
 app.use('/api/admin/updates', require('./routes/admin-updates'));
 app.use('/api/admin/feedback', require('./routes/admin-feedback'));
 app.use('/api/admin/disruptions', require('./routes/admin-disruptions'));
+app.use('/api/admin/guides', require('./routes/admin-guides'));
+app.use('/api/admin/briefings', require('./routes/admin-briefings'));
+app.use('/api/stats', require('./routes/stats'));
 app.use('/api/admin', require('./routes/export'));
 
 app.use((err, req, res, next) => {
