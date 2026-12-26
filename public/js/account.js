@@ -28,6 +28,11 @@ function show(user) {
       link.style.display = 'block';
       box.appendChild(link);
     }
+        const manage = document.createElement('a');
+    manage.href = 'admin-updates.html';
+    manage.textContent = 'Manage construction updates';
+    manage.style.display = 'block';
+    box.appendChild(manage);
     $('signedIn').appendChild(box);
   }
 }
